@@ -1,0 +1,218 @@
+/* Custom CSS for Priyanshi Jain's Resume */
+
+/* Google Fonts - Poppins (already defined in HTML comment, but good to note if not linked) */
+/* Link in HTML: <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"> */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Ensure Poppins is linked in your HTML <head> */
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #f0f2f5; /* A slightly softer background for the page */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ensure it takes full viewport height */
+    padding: 40px;
+}
+
+.resume-container {
+    display: flex;
+    width: 900px;
+    max-width: 95%; /* Make it slightly responsive on smaller screens */
+    background-color: white;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.15); /* Slightly stronger shadow */
+    border-radius: 10px; /* Soften edges */
+    overflow: hidden; /* Ensures shadow and border-radius are applied correctly */
+}
+
+/* Left Section (Contact Info & Profile Pic) */
+.left-section {
+    width: 35%;
+    background-color: #c86b4a; /* Peach/orange tone */
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+    display: flex; /* Use flexbox to organize content vertically */
+    flex-direction: column;
+    align-items: center; /* Center items horizontally within the column */
+}
+
+.left-section .profile-pic img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover; /* Ensures image covers area without distortion */
+    border: 4px solid rgba(255, 255, 255, 0.8); /* Subtle white border */
+    margin-bottom: 25px; /* Increased spacing */
+}
+
+/* Using the new .contact-info section for better targeting */
+.contact-info {
+    margin-top: 20px; /* Space from profile picture */
+    width: 100%; /* Ensure it spans the width of the left section */
+}
+
+.contact-info h2 {
+    margin-bottom: 15px; /* Spacing below the heading */
+    letter-spacing: 2px;
+    font-size: 20px;
+    text-transform: uppercase; /* Make heading uppercase for emphasis */
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5); /* Underline effect */
+    padding-bottom: 8px; /* Space between text and underline */
+    margin-top: 30px; /* Space between sections */
+}
+
+.contact-info p {
+    margin-top: 12px; /* Spacing between contact details */
+    font-size: 15px;
+    line-height: 1.6;
+    word-wrap: break-word; /* Prevents long text (like email) from overflowing */
+}
+
+.left-section a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500; /* Make links slightly bolder */
+    transition: color 0.3s ease;
+}
+
+.left-section a:hover {
+    color: #f4d8a8; /* Lighter hover color for links */
+}
+
+
+/* Right Section (Main Content) */
+.right-section {
+    width: 65%;
+    padding: 40px;
+}
+
+.right-section .hero-name h1 {
+    font-size: 38px; /* Larger name */
+    color: #333;
+    margin-bottom: 5px; /* Closer to the role */
+}
+
+.right-section .hero-name .role { /* Targeted the new .role class */
+    letter-spacing: 3px;
+    font-weight: 500;
+    font-size: 18px; /* Adjusted size */
+    margin-bottom: 25px; /* Space below the role */
+    color: #555; /* Slightly darker than 333 for contrast */
+    text-transform: uppercase;
+}
+
+/* Generic Section Styling (replaces .section) */
+.right-section section { /* Target all <section> tags within right-section */
+    margin-bottom: 35px; /* Consistent spacing between main sections */
+}
+
+.right-section section h2 { /* Target h2 within sections */
+    background-color: #f4d8a8; /* Beige header band */
+    display: inline-block;
+    padding: 8px 25px; /* Slightly more padding */
+    font-size: 19px; /* Slightly larger heading */
+    margin-bottom: 15px; /* More space below heading */
+    letter-spacing: 2px;
+    color: #333; /* Darker text for readability on beige */
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 3px; /* Slightly rounded corners for the heading background */
+}
+
+.right-section p, .right-section li {
+    margin: 8px 0;
+    font-size: 15px;
+    color: #444; /* Slightly darker text for readability */
+    line-height: 1.6; /* Improved line spacing */
+}
+
+.right-section ul {
+    list-style-type: none;
+    padding-left: 0; /* Remove default padding from ul */
+}
+
+.right-section li::before {
+    content: "• "; /* Changed to a simple bullet for a cleaner look */
+    color: #c86b4a; /* Using the left section's accent color for bullets */
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* Specific Education Section Styling */
+.education ul li {
+    margin-bottom: 15px; /* Space between education entries */
+}
+
+.education ul li h3 { /* For "Higher School Diploma", "10th Grade" */
+    font-size: 18px;
+    color: #c86b4a; /* Accent color for the diploma title */
+    margin-bottom: 2px;
+}
+
+.education ul li .school-name { /* New class for school name */
+    font-weight: 500;
+    color: #555;
+    margin-top: 0;
+    margin-bottom: 3px;
+}
+
+.education ul li .grad-year,
+.education ul li .percentage { /* New classes for year and percentage */
+    font-size: 14px;
+    color: #777;
+    margin-top: 0;
+    margin-bottom: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .resume-container {
+        flex-direction: column; /* Stack sections vertically */
+        width: 100%;
+    }
+    .left-section,
+    .right-section {
+        width: 100%; /* Full width */
+        padding: 30px 20px;
+    }
+    .left-section .profile-pic img {
+        width: 120px;
+        height: 120px;
+    }
+    .right-section .hero-name h1 {
+        font-size: 32px;
+    }
+    .right-section .hero-name .role {
+        font-size: 16px;
+    }
+    .right-section section h2 {
+        font-size: 17px;
+        padding: 6px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px;
+    }
+    .left-section,
+    .right-section {
+        padding: 25px 15px;
+    }
+    .left-section .profile-pic img {
+        width: 100px;
+        height: 100px;
+    }
+    .right-section .hero-name h1 {
+        font-size: 28px;
+    }
+    .right-section .hero-name .role {
+        font-size: 14px;
+    }
+}
